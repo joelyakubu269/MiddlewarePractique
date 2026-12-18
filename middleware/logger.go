@@ -8,12 +8,25 @@ import (
 
 type statusRecorder struct {
 	http.ResponseWriter
-	statusCode int
+	statusCode  int
+	wroteHeader bool
 }
 
 func (r *statusRecorder) WriteHeader(code int) {
-	r.statusCode = code
+	if !r.wroteHeader {
+		r.statusCode = code
+		r.wroteHeader = true
+	}
+
 	r.ResponseWriter.WriteHeader(code)
+}
+func (r *statusRecorder) Write(b []byte) (int, error) {
+	if !r.wroteHeader {
+		r.statusCode = http.StatusOK
+		r.wroteHeader = true
+	}
+
+	return r.ResponseWriter.Write(b)
 }
 func LoggerMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
