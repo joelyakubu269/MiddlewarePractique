@@ -1,14 +1,19 @@
 package main
 
 import (
+	"log"
 	"middleware-practice/handlers"
+	"middleware-practice/middleware"
 	"net/http"
 )
 
 func main() {
-	http.HandleFunc("/health", handlers.HealthHandler)
-	http.HandleFunc("/welcome", handlers.WelcomeHandler)
-	http.HandleFunc("/process", handlers.ProcessHandler)
-	http.ListenAndServe(":8080", nil)
+	mux := http.NewServeMux()
+	mux.HandleFunc("/health", handlers.HealthHandler)
+	mux.HandleFunc("/welcome", handlers.WelcomeHandler)
+	mux.HandleFunc("/process", handlers.ProcessHandler)
+	log.Fatal(http.ListenAndServe(
+		":8080",
+		middleware.LoggerMiddleware(mux)))
 
 }
