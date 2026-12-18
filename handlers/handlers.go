@@ -6,7 +6,7 @@ import (
 )
 
 func HealthHandler(w http.ResponseWriter, r *http.Request) {
-	w.WriteHeader(http.StatusCreated)
+	w.WriteHeader(http.StatusOK)
 	fmt.Fprintf(w, "hope you are okay")
 }
 func WelcomeHandler(w http.ResponseWriter, r *http.Request) {
