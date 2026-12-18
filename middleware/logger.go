@@ -24,6 +24,6 @@ func loggerMiddleware(next http.Handler) http.Handler {
 		}
 		next.ServeHTTP(recorder, r)
 		duration := time.Since(start)
-		log.Printf("%s %s %d %s")
+		log.Printf("%s %s %d %s", r.Method, r.URL.Path, recorder.statusCode, duration)
 	})
 }
